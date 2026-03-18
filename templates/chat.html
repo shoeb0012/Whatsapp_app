@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+<body>
+
+<h3>Welcome {{user}}</h3>
+<a href="/logout">Logout</a>
+
+<ul id="messages"></ul>
+
+<input id="msg" placeholder="Type message">
+<button onclick="sendMsg()">Send</button>
+
+<script>
+var socket = io();
+
+function sendMsg(){
+    let msg = document.getElementById("msg").value;
+    socket.send(msg);
+    document.getElementById("msg").value="";
+}
+
+socket.on('message', function(data){
+    let li = document.createElement("li");
+    li.innerText = data.user + ": " + data.msg + " ("+data.time+")";
+    document.getElementById("messages").appendChild(li);
+});
+</script>
+
+</body>
+</html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+
+<body>
+
+<h3>Welcome {{user}}</h3>
+<a href="/logout">Logout</a>
+
+<ul id="messages"></ul>
+
+<div class="chat-box">
+    <input id="msg" placeholder="Type message">
+    <button onclick="sendMsg()">Send</button>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
